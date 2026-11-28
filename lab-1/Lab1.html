@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Day1 - Dynamic Array&colon;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<h3 id="day1---dynamic-array">Day1 - Dynamic Array:</h3>
+<h4 id="1--implement-your-own-vector-class-in-c">1- Implement Your Own Vector Class in C++</h4>
+<ul>
+<li>Your implementation must satisfy the following requirements:
+<ul>
+<li>Implement dynamic memory allocation using new and delete[].</li>
+<li>Implement automatic capacity doubling (2 → 4 → 8 → 16).</li>
+<li>Implement dynamic resizing by allocating new memory and copying existing elements.</li>
+<li>Overload operator[] to access and modify elements using indexing.</li>
+<li>Implement push_back() to add new elements and handle capacity expansion.</li>
+<li>Implement pop_back() to remove the last element.</li>
+<li>Implement clear() to remove all elements while keeping allocated capacity.</li>
+<li><strong>Bonus Challenge:</strong> Test your MyVector implementation with both primitive data types (int, double) and user-defined classes such as Customer.</li>
+</ul>
+</li>
+</ul>
+<h3 id="day1---linkedlist">Day1 - LinkedList:</h3>
+<ul>
+<li><strong>1- insert node after given node</strong>
+<code>c++             void InsertAfter(int data, int afterData);      </code></li>
+<li><strong>2- insert node before given node</strong>	
+<code>c++             void InsertBefore(int data, int beforeData);      </code></li>
+<li><strong>3- get number of nodes</strong>	
+<code>c++             int GetCount();	     </code></li>
+<li><strong>4- get data in the given</strong>
+<ul>
+<li><strong>4.a- int GetDataByIndex(int index);</strong><pre><code class="language-c++"><span class="hljs-comment">//mylist.GetDataByIndex(0)</span>
+<span class="hljs-comment">//mylist.GetDataByIndex(1)</span>
+<span class="hljs-comment">//mylist.GetDataByIndex(2)</span>
+</code></pre>
+</li>
+<li><strong>4.b- Overloading Operator for []</strong><pre><code class="language-c++">        mylist[<span class="hljs-number">0</span>]
+        mylist[<span class="hljs-number">1</span>]
+</code></pre>
+</li>
+</ul>
+</li>
+</ul>
+
+            
+            
+        </body>
+        </html>

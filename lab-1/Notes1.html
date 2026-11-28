@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Data Structures -- Introduction</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<h1 id="data-structures----introduction">Data Structures -- Introduction</h1>
+<h2 id="1-what-is-a-data-structure">1. What is a Data Structure?</h2>
+<p>A <strong>Data Structure (DS)</strong> is a way to store and organize data in memory
+so that operations can be performed on it.</p>
+<p>A data structure is considered through two main parts:</p>
+<ul>
+<li><strong>Infrastructure:</strong> how data is stored in memory.</li>
+<li><strong>Operations:</strong> what can be done with the stored data.</li>
+</ul>
+<p>Common operations mentioned in the notes:</p>
+<ul>
+<li><strong>Search / Find:</strong> locate data.</li>
+<li><strong>Insert / Add:</strong> add data.</li>
+<li><strong>Delete / Remove:</strong> remove data.</li>
+</ul>
+<h2 id="2-why-do-we-need-data-structures">2. Why Do We Need Data Structures?</h2>
+<p>The notes introduce data structures as a way to organize information in
+memory and make operations on data easier and more efficient.</p>
+<p>Choosing a suitable data structure depends on the operation that matters
+in the problem. For example, a structure may be suitable when we
+frequently search, while another may be suitable when we frequently
+insert or remove elements.</p>
+<h2 id="3-types-of-data-structures">3. Types of Data Structures</h2>
+<h3 id="31-primitive-data-types">3.1 Primitive Data Types</h3>
+<p>Examples:</p>
+<ul>
+<li><code>int</code></li>
+<li><code>float</code></li>
+<li><code>char</code></li>
+</ul>
+<h3 id="32-non-primitive-data-structures">3.2 Non-Primitive Data Structures</h3>
+<p>The notes classify data structures into:</p>
+<p><strong>Linear Data Structures</strong> - Array - Stack - Linked List - Queue</p>
+<p><strong>Non-Linear Data Structures</strong> - Hash Table - Tree - Graph</p>
+<h2 id="4-algorithms">4. Algorithms</h2>
+<p>The notes list two algorithm categories:</p>
+<ul>
+<li>Sorting Algorithms</li>
+<li>Searching Algorithms</li>
+</ul>
+<h2 id="5-data-structure-selection">5. Data Structure Selection</h2>
+<p>When choosing a data structure, consider:</p>
+<ul>
+<li>The operations that will be performed.</li>
+<li>The time required to perform those operations.</li>
+<li>The memory (space) required.</li>
+</ul>
+<p>The notes emphasize that selecting a data structure is related to the
+problem and the operations needed; there is no single data structure
+that is best for every situation.</p>
+<hr>
+<h1 id="big-o-notation">Big O Notation</h1>
+<h2 id="1-what-is-big-o">1. What is Big O?</h2>
+<p><strong>Big O Notation</strong> is a mathematical way to describe how an algorithm's
+resource usage grows as the input size grows.</p>
+<p>The notes discuss two measures:</p>
+<ul>
+<li><strong>Time Complexity:</strong> the time consumed while executing the code /
+algorithm.</li>
+<li><strong>Space Complexity:</strong> the memory consumed while executing the code /
+algorithm.</li>
+</ul>
+<p>Big O is used to describe algorithm efficiency and compare how
+algorithms behave as data grows.</p>
+<h2 id="2-common-complexity-classes">2. Common Complexity Classes</h2>
+<h3 id="21-constant-time----o1">2.1 Constant Time -- <code>O(1)</code></h3>
+<p>The operation takes approximately the same amount of time regardless of
+the input size.</p>
+<p>Example from the notes: accessing an array element by its index.</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> value = arr[<span class="hljs-number">3</span>];
+</code></pre>
+<h3 id="22-logarithmic-time----olog-n">2.2 Logarithmic Time -- <code>O(log n)</code></h3>
+<p>The amount of work grows logarithmically with the input size.</p>
+<p>The notes use repeatedly dividing a search range (such as dividing by 2)
+to illustrate logarithmic growth.</p>
+<h3 id="23-linear-time----on">2.3 Linear Time -- <code>O(n)</code></h3>
+<p>The amount of work grows in proportion to the number of input elements.</p>
+<p>Example: searching for a value by checking elements one by one.</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; size; ++i) {
+    <span class="hljs-keyword">if</span> (arr[i] == target) {
+        <span class="hljs-keyword">return</span> i;
+    }
+}
+<span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+</code></pre>
+<h3 id="24-quadratic-time----on2">2.4 Quadratic Time -- <code>O(n^2)</code></h3>
+<p>The amount of work grows proportionally to the square of the input size.
+A common example is a nested loop where each element is compared with
+many other elements.</p>
+<h3 id="25-exponential-time----o2n">2.5 Exponential Time -- <code>O(2^n)</code></h3>
+<p>The amount of work can double as the input size increases. The notes
+illustrate this with a branching tree in which the number of branches
+grows by levels.</p>
+<h2 id="3-comparing-growth-rates">3. Comparing Growth Rates</h2>
+<p>From slower growth to faster growth, the common classes discussed in the
+notes are:</p>
+<ol>
+<li><code>O(1)</code> -- Constant</li>
+<li><code>O(log n)</code> -- Logarithmic</li>
+<li><code>O(n)</code> -- Linear</li>
+<li><code>O(n^2)</code> -- Quadratic</li>
+<li><code>O(2^n)</code> -- Exponential</li>
+</ol>
+<h2 id="4-best-average-and-worst-cases">4. Best, Average, and Worst Cases</h2>
+<p>The notes mention:</p>
+<ul>
+<li><strong>Big O:</strong> worst-case scenario.</li>
+<li><strong>Omega (Ω):</strong> best-case scenario.</li>
+<li><strong>Theta (Θ):</strong> a tight bound / describes the growth when upper and
+lower bounds match.</li>
+</ul>
+<h2 id="5-rules-for-simplifying-big-o">5. Rules for Simplifying Big O</h2>
+<p>The notes highlight two useful rules:</p>
+<h3 id="51-drop-constant-factors">5.1 Drop Constant Factors</h3>
+<p>For example:</p>
+<pre><code class="language-text">5n  -&gt; O(n)
+</code></pre>
+<p>The constant multiplier does not change the growth category.</p>
+<h3 id="52-drop-lower-order-terms">5.2 Drop Lower-Order Terms</h3>
+<p>For example:</p>
+<pre><code class="language-text">f(n) = n^2 + 100n + 50
+</code></pre>
+<p>The dominant term is <code>n^2</code>, so:</p>
+<pre><code class="language-text">f(n) = O(n^2)
+</code></pre>
+<h2 id="6-time-and-space-complexity">6. Time and Space Complexity</h2>
+<p>When analyzing an algorithm, consider both:</p>
+<ul>
+<li>How much time does it take?</li>
+<li>How much memory does it use?</li>
+</ul>
+<p>An algorithm may be fast but require more memory, or use less memory but
+take more time.</p>
+<hr>
+<h1 id="arrays">Arrays</h1>
+<h2 id="1-what-is-an-array">1. What is an Array?</h2>
+<p>An <strong>Array</strong> is a collection of elements stored in contiguous memory
+locations. The notes describe array elements as having the same data
+type (homogeneous data).</p>
+<p>Example:</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> numbers[<span class="hljs-number">5</span>] = {<span class="hljs-number">10</span>, <span class="hljs-number">20</span>, <span class="hljs-number">12</span>, <span class="hljs-number">-4</span>, <span class="hljs-number">4</span>};
+</code></pre>
+<p>The elements are accessed using indexes:</p>
+<pre><code class="language-text">Index:   0   1   2   3   4
+Value:  10  20  12  -4   4
+</code></pre>
+<h2 id="2-array-access-by-index">2. Array Access by Index</h2>
+<p>Arrays support direct / random access by index.</p>
+<p>The address of an element can be calculated using:</p>
+<pre><code class="language-text">Address = Base Address + (Index * Size of Element)
+</code></pre>
+<p>Example from the notes:</p>
+<pre><code class="language-text">Base address = 1000
+Index        = 3
+Element size = 4 bytes
+
+Address = 1000 + (3 * 4)
+        = 1012
+</code></pre>
+<p>Therefore, accessing an element by index takes:</p>
+<pre><code class="language-text">Time Complexity: O(1)
+</code></pre>
+<h2 id="3-static-array-vs-dynamic-array">3. Static Array vs Dynamic Array</h2>
+<h3 id="static-array">Static Array</h3>
+<ul>
+<li>Has a fixed size.</li>
+<li>Its size cannot be changed after it is created.</li>
+</ul>
+<h3 id="dynamic-array">Dynamic Array</h3>
+<ul>
+<li>Its storage is allocated dynamically.</li>
+<li>It can be resized by allocating a new array and copying elements.</li>
+<li>The notes associate dynamic allocation with heap memory, while the
+pointer variable itself may be stored separately.</li>
+</ul>
+<h2 id="4-array-operations-and-time-complexity">4. Array Operations and Time Complexity</h2>
+<h3 id="41-access-by-index">4.1 Access by Index</h3>
+<p>Directly access an element using its index.</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> value = arr[index];
+</code></pre>
+<p><strong>Time Complexity:</strong> <code>O(1)</code></p>
+<h3 id="42-search-by-value">4.2 Search by Value</h3>
+<p>Check elements one by one until the target is found.</p>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">Search</span><span class="hljs-params">(<span class="hljs-type">int</span> arr[], <span class="hljs-type">int</span> size, <span class="hljs-type">int</span> target)</span> </span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; size; ++i) {
+        <span class="hljs-keyword">if</span> (arr[i] == target) {
+            <span class="hljs-keyword">return</span> i;
+        }
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+}
+</code></pre>
+<p><strong>Time Complexity:</strong> <code>O(n)</code></p>
+<h3 id="43-insert">4.3 Insert</h3>
+<p>Insertion may require shifting elements to make room for the new value.</p>
+<ul>
+<li>Inserting at the end when there is available capacity can be <code>O(1)</code>.</li>
+<li>Inserting at a position may require shifting elements: <code>O(n)</code>.</li>
+<li>If a dynamic array is full, resizing requires allocating a new array
+and copying elements: <code>O(n)</code>.</li>
+</ul>
+<p>The notes also mention <strong>amortized <code>O(1)</code></strong> insertion at the end for a
+dynamic array that grows its capacity.</p>
+<h3 id="44-deletion">4.4 Deletion</h3>
+<p>Deleting an element from an array may require shifting later elements to
+fill the gap.</p>
+<p><strong>Time Complexity:</strong> <code>O(n)</code></p>
+<p>The notes describe the shifting operation as happening in the same array
+space, so the extra space for shifting is <code>O(1)</code>.</p>
+<h2 id="5-dynamic-array-resizing">5. Dynamic Array Resizing</h2>
+<p>When a dynamic array becomes full:</p>
+<ol>
+<li>Allocate a new array with a larger capacity.</li>
+<li>Copy the existing elements to the new array.</li>
+<li>Release the old array.</li>
+<li>Continue using the new array.</li>
+</ol>
+<p>A common growth strategy is to double the capacity:</p>
+<pre><code class="language-text">2 -&gt; 4 -&gt; 8 -&gt; 16 -&gt; 32
+</code></pre>
+<p>A single resize is <code>O(n)</code> because elements must be copied. However,
+repeated append operations have <strong>amortized <code>O(1)</code></strong> time when capacity
+grows geometrically.</p>
+<h2 id="6-space-complexity">6. Space Complexity</h2>
+<p>The notes compare:</p>
+<ul>
+<li>Static array: space based on its fixed declared size.</li>
+<li>Dynamic array: space based on its allocated capacity.</li>
+</ul>
+<p>A dynamic array may have unused allocated slots because its capacity can
+be larger than its current number of elements.</p>
+<h2 id="7-when-are-arrays-useful">7. When Are Arrays Useful?</h2>
+<p>The notes highlight two common uses:</p>
+<ol>
+<li>Lookup / access by index.</li>
+<li>Using memory efficiently when the required size is known or changes
+infrequently.</li>
+</ol>
+<h2 id="8-limitations-mentioned-in-the-notes">8. Limitations Mentioned in the Notes</h2>
+<ul>
+<li>The array has a fixed size unless a dynamic-array resizing strategy
+is implemented.</li>
+<li>Insertions and deletions in the middle can require shifting
+elements.</li>
+<li>Resizing requires allocating another array and copying the old
+elements.</li>
+</ul>
+<h2 id="9-summar-all-important-information">9. Summar all Important Information</h2>
+<h3 id="91-key-characteristics-of-arrays">9.1 Key Characteristics of Arrays:</h3>
+<ol>
+<li>
+<p>Fixed Size:</p>
+<ul>
+<li>Once an array is created, its size cannot be changed.</li>
+<li>The number of elements it can hold is fixed at the time of creation.</li>
+</ul>
+</li>
+<li>
+<p>Contiguous Memory Allocation:</p>
+<ul>
+<li>Arrays store their elements in contiguous memory locations, which allows for efficient random access to elements.</li>
+</ul>
+</li>
+<li>
+<p>Indexing:</p>
+<ul>
+<li>Each element in an array is accessed using an index.</li>
+<li>The index typically starts from 0 in most programming languages.</li>
+</ul>
+</li>
+<li>
+<p>Homogeneous Elements:</p>
+<ul>
+<li>All elements in an array are of the same type (e.g., integers, strings, floats, etc.).</li>
+</ul>
+</li>
+<li>
+<p>Efficient Access:</p>
+<ul>
+<li>The time complexity to access an element in an array by index is O(1) (constant time).</li>
+</ul>
+</li>
+</ol>
+<h3 id="92-time-complexity">9.2 Time Complexity:</h3>
+<ul>
+<li>Access: O(1) (constant time)</li>
+<li>Search: O(n) (linear search), O(log n) for binary search (if the array is sorted)</li>
+<li>Insert: O(n) (for shifting elements in a fixed-size array)</li>
+<li>Delete: O(n) (for shifting elements in a fixed-size array)</li>
+<li>Sorting: O(n log n) for efficient sorting algorithms like quicksort, mergesort, etc.</li>
+</ul>
+<h3 id="93-advantages-of-arrays">9.3 Advantages of Arrays:</h3>
+<ul>
+<li>Efficient indexing: You can quickly access elements by index.</li>
+<li>Memory-efficient: Arrays use contiguous memory allocation, reducing overhead compared to other data structures like linked lists.</li>
+</ul>
+<h3 id="94-disadvantages-of-arrays">9.4 Disadvantages of Arrays:</h3>
+<ul>
+<li>Fixed Size: Once an array's size is defined, it can't be changed. Inserting or deleting elements in the middle can be costly (O(n)).</li>
+<li>Memory wastage: If the array size is too large, you might waste memory; if too small, you might run out of space.</li>
+</ul>
+<hr>
+<h1 id="linked-lists">Linked Lists</h1>
+<h2 id="1-what-is-a-linked-list">1. What is a Linked List?</h2>
+<p>A <strong>Linked List</strong> is a data structure made of nodes. Each node stores:</p>
+<ul>
+<li>Data</li>
+<li>A pointer to the next node (<code>next</code>)</li>
+</ul>
+<p>The notes describe a linked list as being represented by a <code>head</code>
+pointer and links between nodes.</p>
+<pre><code class="language-text">Head
+ |
+ v
++------+------+
+| Data | Next | ----&gt; +------+------+
++------+------+       | Data | Next | ----&gt; NULL
+                      +------+------+
+</code></pre>
+<p>Unlike an array, linked-list nodes do not need to be stored in
+contiguous memory locations.</p>
+<h2 id="2-node-structure">2. Node Structure</h2>
+<p>A simple singly linked-list node in C++:</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> {
+    <span class="hljs-type">int</span> data;
+    Node* next;
+
+    <span class="hljs-built_in">Node</span>(<span class="hljs-type">int</span> value) {
+        data = value;
+        next = <span class="hljs-literal">nullptr</span>;
+    }
+};
+</code></pre>
+<h2 id="3-head-and-next-pointers">3. Head and Next Pointers</h2>
+<ul>
+<li><code>head</code> points to the first node.</li>
+<li><code>head-&gt;data</code> accesses the first node's data.</li>
+<li><code>head-&gt;next</code> points to the second node.</li>
+<li><code>head-&gt;next-&gt;data</code> accesses the second node's data.</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-cpp">head-&gt;data;
+head-&gt;next;
+head-&gt;next-&gt;data;
+</code></pre>
+<p>The notes also show that pointer traversal is used to move through the
+list. A linked list does not provide array-style direct access by index.</p>
+<h2 id="4-common-operations-and-time-complexity">4. Common Operations and Time Complexity</h2>
+<h3 id="41-access-by-index-1">4.1 Access by Index</h3>
+<p>To access an element by index, start at <code>head</code> and follow the <code>next</code>
+pointers until reaching the required position.</p>
+<p><strong>Time Complexity:</strong> <code>O(n)</code></p>
+<h3 id="42-search-by-value-1">4.2 Search by Value</h3>
+<p>Traverse the list and compare each node's data with the target value.</p>
+<p><strong>Time Complexity:</strong> <code>O(n)</code></p>
+<h3 id="43-insert-at-the-head">4.3 Insert at the Head</h3>
+<p>A new node can be inserted at the beginning by making its <code>next</code> pointer
+refer to the current head, then updating <code>head</code>.</p>
+<pre><code class="language-cpp">newNode-&gt;next = head;
+head = newNode;
+</code></pre>
+<p><strong>Time Complexity:</strong> <code>O(1)</code></p>
+<h3 id="44-delete-at-the-head">4.4 Delete at the Head</h3>
+<p>Update <code>head</code> to point to the second node, then delete the old first
+node.</p>
+<p><strong>Time Complexity:</strong> <code>O(1)</code></p>
+<h3 id="45-insert-or-delete-in-the-middle">4.5 Insert or Delete in the Middle</h3>
+<p>The list must be traversed to find the required position or node, then
+the links are updated.</p>
+<p><strong>Time Complexity:</strong> <code>O(n)</code> to locate the position; changing the links
+themselves is <code>O(1)</code> once the required node / previous node is
+available.</p>
+<h3 id="46-insert-or-delete-at-the-tail">4.6 Insert or Delete at the Tail</h3>
+<p>For a singly linked list with only a <code>head</code> pointer, reaching the tail
+or its previous node requires traversal.</p>
+<p>The notes compare this with a doubly linked list, where having a <code>prev</code>
+pointer can make tail-related operations easier when the relevant tail
+pointers are maintained.</p>
+<h2 id="5-linked-list-vs-array">5. Linked List vs Array</h2>
+<hr>
+<p>Feature                 Array                   Linked List</p>
+<hr>
+<p>Memory layout           Contiguous              Nodes linked by
+pointers</p>
+<p>Access by index         <code>O(1)</code>                  <code>O(n)</code></p>
+<p>Search by value         <code>O(n)</code>                  <code>O(n)</code></p>
+<p>Insert at head          Requires shifting:      <code>O(1)</code>
+<code>O(n)</code></p>
+<p>Delete at head          Requires shifting:      <code>O(1)</code>
+<code>O(n)</code></p>
+<h2 id="extra-pointer-memory----no-next-pointer-per-----stores-link-pointerselement">Extra pointer memory    No next pointer per     Stores link pointer(s)
+element</h2>
+<h2 id="6-when-to-use-a-linked-list">6. When to Use a Linked List</h2>
+<p>The notes mention linked lists as useful when:</p>
+<ul>
+<li>The amount of data is not known in advance.</li>
+<li>Frequent insertion and deletion are required.</li>
+<li>A data structure such as a stack or queue is being implemented.</li>
+</ul>
+<h2 id="7-when-not-to-use-a-linked-list">7. When Not to Use a Linked List</h2>
+<p>The notes highlight these disadvantages:</p>
+<ol>
+<li>It does not provide fast positional / direct access by index.</li>
+<li>It requires pointer management (<code>head</code>, <code>next</code>, and possibly <code>prev</code>
+and <code>tail</code>).</li>
+<li>Searching by value requires traversal; if searching by value is
+frequent, another structure such as a hash map may be considered.</li>
+</ol>
+<h2 id="8-doubly-linked-list">8. Doubly Linked List</h2>
+<p>A doubly linked list stores links in both directions:</p>
+<ul>
+<li><code>next</code>: points to the next node.</li>
+<li><code>prev</code>: points to the previous node.</li>
+</ul>
+<p>The notes mention examples such as:</p>
+<ul>
+<li>Undo / Redo functionality.</li>
+<li>Browser history navigation.</li>
+</ul>
+<hr>
+
+            
+            
+        </body>
+        </html>
